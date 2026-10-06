@@ -1,0 +1,14 @@
+---
+import { sectionSpacing } from "@/config/design";
+import Container from "./Container.astro";
+
+interface Props {
+  id?: string;
+  labelledBy?: string;
+  spacing?: keyof typeof sectionSpacing;
+}
+const { id, labelledBy, spacing = "standard" } = Astro.props;
+---
+<section id={id} aria-labelledby={labelledBy} class={sectionSpacing[spacing]}>
+  <Container><slot /></Container>
+</section>
