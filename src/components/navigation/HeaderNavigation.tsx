@@ -8,7 +8,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { home, type Locale, reviewLinks, whatsapp } from "@/config/home";
+import { home, type Locale, reviewLinks } from "@/config/home";
+import { projectLinks } from "@/config/projects";
 import { tourLinks } from "@/config/tours";
 import LanguageMenu from "./LanguageMenu";
 import NavDropdown from "./NavDropdown";
@@ -26,13 +27,8 @@ export default function HeaderNavigation({ locale }: { locale: Locale }) {
       </a>
       <NavDropdown label={copy.tours} items={tourLinks(locale)} />
       <NavDropdown label={copy.reviews} items={reviewLinks} />
-      <NavDropdown label={copy.projects} items={copy.programs.map((label) => ({ label }))} />
-      <a
-        className={buttonVariants({ variant: "ghost", className: "h-11 px-3" })}
-        href={whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <NavDropdown label={copy.projects} items={projectLinks(locale)} />
+      <a className={buttonVariants({ variant: "ghost", className: "h-11 px-3" })} href="#contacto">
         {copy.contact}
       </a>
     </>

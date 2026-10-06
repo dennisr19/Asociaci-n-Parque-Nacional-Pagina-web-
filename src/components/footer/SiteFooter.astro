@@ -1,0 +1,26 @@
+---
+import Container from '@/components/layout/Container.astro';
+import { footer } from '@/config/footer';
+import { type Locale, reviewLinks } from '@/config/home';
+import { projectLinks } from '@/config/projects';
+import { tourLinks } from '@/config/tours';
+import FooterBrand from './FooterBrand.astro';
+import FooterColumn from './FooterColumn.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = footer[locale];
+---
+<footer class="bg-primary text-primary-foreground">
+  <Container class="grid gap-12 py-16 md:py-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,3fr)]">
+    <FooterBrand locale={locale} />
+    <div class="grid grid-cols-2 gap-10 md:grid-cols-4">
+      <FooterColumn title={copy.navigation} links={copy.links} />
+      <FooterColumn title={copy.tours} links={tourLinks(locale)} />
+      <FooterColumn title={copy.projects} links={projectLinks(locale)} />
+      <FooterColumn title={copy.reviews} links={reviewLinks} />
+    </div>
+  </Container>
+  <div class="border-t border-primary-foreground/15">
+    <Container class="py-6 text-sm text-primary-foreground/70">{`© ${new Date().getFullYear()} ${copy.rights}`}</Container>
+  </div>
+</footer>

@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '@/config/home';
+import { projectImages } from '@/config/project-images';
+import { projects } from '@/config/projects';
+interface Props { locale: Locale; index: number }
+const { locale, index } = Astro.props;
+const project = projects[locale].items[index];
+---
+<article id={project.id} aria-labelledby={`${project.id}-title`} class="scroll-mt-28 overflow-hidden rounded-2xl bg-card shadow-sm">
+  <Image src={projectImages[project.id]} alt={project.alt} widths={[480, 800]} sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw" class="aspect-4/3 w-full object-cover" />
+  <div class="p-6">
+  <h3 id={`${project.id}-title`} class="font-heading text-xl font-semibold tracking-tight text-foreground">{project.name}</h3>
+  <p class="mt-2 text-base leading-relaxed text-muted-foreground">{project.description}</p>
+  </div>
+</article>

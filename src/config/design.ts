@@ -8,6 +8,13 @@ export const sectionSpacing = {
   standard: "py-16 md:py-24",
   trust: "py-12 md:py-20",
   compact: "py-12 md:py-16",
+  lead: "pt-16 md:pt-24",
+} as const;
+
+export const sectionTones = {
+  default: "",
+  tinted: "bg-primary/6",
+  white: "bg-card",
 } as const;
 
 export const textSizes = {

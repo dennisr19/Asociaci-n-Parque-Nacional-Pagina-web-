@@ -6,14 +6,17 @@ import { buttonVariants } from '@/components/ui/button';
 import { type Locale, whatsapp } from '@/config/home';
 import { tourImages } from '@/config/tour-images';
 import { tours } from '@/config/tours';
+import Container from '@/components/layout/Container.astro';
 import TourIncludes from './TourIncludes.astro';
 interface Props { locale: Locale; index: number }
 const { locale, index } = Astro.props;
 const copy = tours[locale];
 const tour = copy.items[index];
+const imageFirst = index % 2 === 1;
 const book = `${whatsapp}?text=${encodeURIComponent(`${copy.message} ${tour.name}.`)}`;
 ---
-<article id={tour.id} aria-labelledby={`${tour.id}-title`} class="grid scroll-mt-28 items-center gap-8 border-b border-border py-12 first:pt-0 last:border-0 last:pb-0 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14 lg:py-16">
+<article id={tour.id} aria-labelledby={`${tour.id}-title`} class:list={['scroll-mt-20 py-14 first:pt-12 md:py-20 md:first:pt-16', imageFirst ? 'bg-primary/6' : 'bg-card']}>
+  <Container class:list={['grid items-center gap-8 lg:gap-16', imageFirst ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]' : 'lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]']}>
   <div>
     <h3 id={`${tour.id}-title`} class="font-heading text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{tour.name}</h3>
     <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">{tour.summary}</p>
@@ -26,5 +29,6 @@ const book = `${whatsapp}?text=${encodeURIComponent(`${copy.message} ${tour.name
       <span class="flex size-9 items-center justify-center rounded-md bg-primary-foreground text-primary"><IconArrowRight className="size-5" aria-hidden="true" /></span>
     </a>
   </div>
-  <Image src={tourImages[tour.id]} alt={tour.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 34rem, 100vw" class="aspect-4/3 w-full rounded-2xl object-cover" />
+  <Image src={tourImages[tour.id]} alt={tour.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 34rem, 100vw" class:list={['aspect-4/3 w-full rounded-2xl object-cover', imageFirst && 'lg:order-first']} />
+  </Container>
 </article>

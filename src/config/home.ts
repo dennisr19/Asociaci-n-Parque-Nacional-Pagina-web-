@@ -32,14 +32,6 @@ export const home = {
     certified: "certificados por el I.C.T.",
     talk: "Contáctenos",
     skip: "Ir al contenido",
-    programs: [
-      "Educación ambiental",
-      "Investigaciones",
-      "Voluntariado",
-      "Capacitaciones",
-      "Manejo de residuos sólidos",
-      "Responsabilidad social",
-    ],
   },
   en: {
     home: "Home",
@@ -62,13 +54,5 @@ export const home = {
     certified: "I.C.T. certified",
     talk: "Get in touch",
     skip: "Skip to content",
-    programs: [
-      "Environmental education",
-      "Research",
-      "Volunteering",
-      "Training",
-      "Solid waste management",
-      "Social responsibility",
-    ],
   },
 } as const;

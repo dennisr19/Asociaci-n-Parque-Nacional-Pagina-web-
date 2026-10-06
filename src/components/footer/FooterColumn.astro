@@ -1,0 +1,17 @@
+---
+interface Props { title: string; links: readonly { label: string; href: string }[] }
+const { title, links } = Astro.props;
+---
+<nav aria-label={title}>
+  <h2 class="font-heading text-sm font-semibold tracking-wide uppercase">{title}</h2>
+  <ul class="mt-4 grid gap-3">
+    {links.map((link) => {
+      const external = link.href.startsWith('http');
+      return (
+        <li>
+          <a href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} class="inline-block rounded-sm py-0.5 text-sm leading-snug text-primary-foreground/75 underline-offset-4 outline-none hover:text-primary-foreground hover:underline focus-visible:ring-2 focus-visible:ring-primary-foreground">{link.label}</a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

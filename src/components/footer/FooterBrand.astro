@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { IconBrandWhatsapp, IconMapPin, IconPhone } from '@tabler/icons-react';
+import logo from '@/assets/logo.png';
+import { footer } from '@/config/footer';
+import { type Locale, whatsapp } from '@/config/home';
+interface Props { locale: Locale }
+const copy = footer[Astro.props.locale];
+const contactLink = 'inline-flex min-h-9 items-center gap-2.5 rounded-sm text-sm text-primary-foreground/75 outline-none hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-primary-foreground';
+---
+<div class="max-w-sm">
+  <a href="#inicio" class="inline-flex items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground">
+    <Image src={logo} width={128} height={128} alt="" class="size-16 rounded-full bg-primary-foreground object-contain p-1" />
+    <span class="font-heading text-base font-semibold leading-snug">Manuel Antonio<span class="block text-sm font-normal">Official Tour Guides</span></span>
+  </a>
+  <p class="mt-5 text-sm leading-relaxed text-primary-foreground/75">{copy.description}</p>
+  <ul class="mt-5 grid gap-1">
+    <li><a href="tel:+50686711813" class={contactLink}><IconPhone className="size-5" aria-hidden="true" />8671-1813</a></li>
+    <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" class={contactLink}><IconBrandWhatsapp className="size-5" aria-hidden="true" />WhatsApp</a></li>
+    <li class="inline-flex min-h-9 items-center gap-2.5 text-sm text-primary-foreground/75"><IconMapPin className="size-5" aria-hidden="true" />{copy.location}</li>
+  </ul>
+</div>

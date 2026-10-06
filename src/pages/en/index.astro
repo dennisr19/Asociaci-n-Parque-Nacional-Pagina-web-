@@ -4,6 +4,9 @@ import SiteHeader from '@/components/navigation/SiteHeader.astro';
 import HeroSection from '@/components/home/HeroSection.astro';
 import AboutSection from '@/components/about/AboutSection.astro';
 import ToursSection from '@/components/tours/ToursSection.astro';
+import ProjectsSection from '@/components/projects/ProjectsSection.astro';
+import ContactSection from '@/components/contact/ContactSection.astro';
+import SiteFooter from '@/components/footer/SiteFooter.astro';
 ---
 <BaseLayout locale="en" description="Discover Manuel Antonio National Park with certified local guides from Quepos, Costa Rica.">
   <SiteHeader locale="en" />
@@ -11,5 +14,8 @@ import ToursSection from '@/components/tours/ToursSection.astro';
     <HeroSection locale="en" />
     <AboutSection locale="en" />
     <ToursSection locale="en" />
+    <ProjectsSection locale="en" />
+    <ContactSection locale="en" />
   </main>
+  <SiteFooter locale="en" />
 </BaseLayout>

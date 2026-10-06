@@ -1,0 +1,14 @@
+---
+import Section from '@/components/layout/Section.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import { contact } from '@/config/contact';
+import type { Locale } from '@/config/home';
+import ContactForm from './ContactForm';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = contact[locale];
+---
+<Section id="contacto" labelledBy="contact-title" tone="tinted">
+  <SectionHeading id="contact-title" eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
+  <div class="mt-12 md:mt-16"><ContactForm locale={locale} client:idle /></div>
+</Section>
