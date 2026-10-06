@@ -5,3 +5,12 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Material original del cliente, solo local
+/info/
+
+# Herramientas locales del agente
+/.claude/
+
+# Wrangler
+.wrangler/

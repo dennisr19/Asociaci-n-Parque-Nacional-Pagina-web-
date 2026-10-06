@@ -1,23 +1,15 @@
 ---
-import Section from "@/components/layout/Section.astro";
-import { buttonVariants } from "@/components/ui/button";
-import { headingFonts, textSizes } from "@/config/design";
-import { site } from "@/config/site";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/navigation/SiteHeader.astro';
+import HeroSection from '@/components/home/HeroSection.astro';
+import AboutSection from '@/components/about/AboutSection.astro';
+import ToursSection from '@/components/tours/ToursSection.astro';
 ---
-<BaseLayout>
-  <main>
-    <Section labelledBy="page-title">
-      <p class="mb-6 text-sm text-muted-foreground">Asociación de guías turísticos de Quepos</p>
-      <h1 id="page-title" class:list={[headingFonts[site.typography], textSizes.hero, 'max-w-3xl leading-tight tracking-tight']}>
-        {site.name}
-      </h1>
-      <p class="mt-6 max-w-xl text-lg text-muted-foreground">Estamos preparando nuestro nuevo sitio web.</p>
-      <a href="#asociacion" class={buttonVariants({ className: "mt-8 min-h-11 px-6" })}>Sobre la asociación</a>
-    </Section>
-    <Section id="asociacion" labelledBy="about-title" spacing="compact">
-      <h2 id="about-title" class:list={[headingFonts[site.typography], textSizes.section]}>Naturaleza, comunidad y conservación</h2>
-      <p class="mt-6 max-w-xl text-base text-muted-foreground">{site.description}</p>
-    </Section>
+<BaseLayout locale="es">
+  <SiteHeader locale="es" />
+  <main id="contenido">
+    <HeroSection locale="es" />
+    <AboutSection locale="es" />
+    <ToursSection locale="es" />
   </main>
 </BaseLayout>

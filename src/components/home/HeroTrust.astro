@@ -1,0 +1,11 @@
+---
+import { IconCalendar, IconRosetteDiscountCheck, IconBrandWhatsapp } from '@tabler/icons-react';
+import { home, type Locale, whatsapp } from '@/config/home';
+interface Props { locale: Locale }
+const copy = home[Astro.props.locale];
+---
+<div class="mx-auto mt-12 flex w-fit flex-wrap items-center justify-center gap-x-7 gap-y-5 border-t border-primary-foreground/25 pt-7 text-sm text-primary-foreground md:mt-14 md:gap-x-10">
+  <span class="flex items-center gap-2.5"><IconCalendar className="size-6 shrink-0" aria-hidden="true" />{copy.since}</span>
+  <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-2.5 rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary-foreground"><IconBrandWhatsapp className="size-6 shrink-0" aria-hidden="true" />{copy.talk}</a>
+  <span class="flex items-center gap-2.5"><IconRosetteDiscountCheck className="size-6 shrink-0" aria-hidden="true" /><span class="text-left">{copy.local}<span class="block text-xs text-primary-foreground/85">{copy.certified}</span></span></span>
+</div>

@@ -1,0 +1,9 @@
+---
+import { getImage } from 'astro:assets';
+import poster from '@/assets/manuel-antonio-video.jpg';
+const posterImage = await getImage({ src: poster, width: 1280, format: 'webp' });
+---
+<video autoplay muted loop playsinline preload="auto" poster={posterImage.src} aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full object-cover motion-reduce:hidden">
+  <source src="/videos/manuel-antonio-720.mp4" type="video/mp4" media="(max-width: 1023px)" />
+  <source src="/videos/manuel-antonio-1080.mp4" type="video/mp4" />
+</video>

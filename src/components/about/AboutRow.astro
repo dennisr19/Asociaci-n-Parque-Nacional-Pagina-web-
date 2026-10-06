@@ -1,0 +1,8 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="grid gap-3 py-7 first:pt-0 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8">
+  <dt class="font-heading text-sm font-semibold tracking-wide text-primary uppercase">{label}</dt>
+  <dd class="text-base leading-relaxed text-muted-foreground"><slot /></dd>
+</div>

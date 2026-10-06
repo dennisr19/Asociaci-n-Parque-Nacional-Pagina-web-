@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { IconArrowRight } from '@tabler/icons-react';
+import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button';
+import { type Locale, whatsapp } from '@/config/home';
+import { tourImages } from '@/config/tour-images';
+import { tours } from '@/config/tours';
+import TourIncludes from './TourIncludes.astro';
+interface Props { locale: Locale; index: number }
+const { locale, index } = Astro.props;
+const copy = tours[locale];
+const tour = copy.items[index];
+const book = `${whatsapp}?text=${encodeURIComponent(`${copy.message} ${tour.name}.`)}`;
+---
+<article id={tour.id} aria-labelledby={`${tour.id}-title`} class="grid scroll-mt-28 items-center gap-8 border-b border-border py-12 first:pt-0 last:border-0 last:pb-0 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14 lg:py-16">
+  <div>
+    <h3 id={`${tour.id}-title`} class="font-heading text-2xl font-semibold tracking-tight text-foreground md:text-3xl">{tour.name}</h3>
+    <p class="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">{tour.summary}</p>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {tour.facts.map((fact) => <li><Badge variant="secondary" className="h-auto bg-primary/8 px-3 py-1 text-sm text-primary">{fact}</Badge></li>)}
+    </ul>
+    <TourIncludes label={copy.includesLabel} items={tour.includes} note={tour.note} />
+    <a href={book} target="_blank" rel="noopener noreferrer" class={buttonVariants({ className: 'mt-8 h-14 gap-6 rounded-lg py-2.5 pr-2.5 pl-6 text-sm' })}>
+      {copy.book}
+      <span class="flex size-9 items-center justify-center rounded-md bg-primary-foreground text-primary"><IconArrowRight className="size-5" aria-hidden="true" /></span>
+    </a>
+  </div>
+  <Image src={tourImages[tour.id]} alt={tour.alt} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 34rem, 100vw" class="aspect-4/3 w-full rounded-2xl object-cover" />
+</article>

@@ -1,0 +1,19 @@
+---
+import team from '@/assets/about-team.jpg';
+import { about } from '@/config/about';
+import type { Locale } from '@/config/home';
+import AboutPhoto from './AboutPhoto.astro';
+import AboutRow from './AboutRow.astro';
+interface Props { locale: Locale }
+const copy = about[Astro.props.locale];
+---
+<div class="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-14">
+  <dl class="divide-y divide-border">
+    <AboutRow label={copy.whoLabel}>
+      <div class="space-y-4">{copy.who.map((paragraph) => <p>{paragraph}</p>)}</div>
+    </AboutRow>
+    <AboutRow label={copy.missionLabel}>{copy.mission}</AboutRow>
+    <AboutRow label={copy.visionLabel}>{copy.vision}</AboutRow>
+  </dl>
+  <AboutPhoto src={team} alt={copy.teamAlt} />
+</div>

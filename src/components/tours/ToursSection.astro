@@ -1,0 +1,16 @@
+---
+import Section from '@/components/layout/Section.astro';
+import SectionHeading from '@/components/layout/SectionHeading.astro';
+import type { Locale } from '@/config/home';
+import { tours } from '@/config/tours';
+import TourCard from './TourCard.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = tours[locale];
+---
+<Section id="tours" labelledBy="tours-title">
+  <SectionHeading id="tours-title" eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
+  <div class="mt-12 md:mt-16">
+    {copy.items.map((_, index) => <TourCard locale={locale} index={index} />)}
+  </div>
+</Section>

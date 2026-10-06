@@ -1,7 +1,8 @@
 # Proyecto
 
-- La base técnica está autorizada; el diseño completo y las funciones esperan planificación.
-- Consultar README.md para comandos y estructura. Referencias del cliente en info/ (local).
+- Encabezado y hero autorizados según las referencias del usuario; el resto espera planificación.
+- Consultar package.json para comandos. README.md contiene solo información del negocio.
+- info/ permanece local e ignorado por Git. Solo copiar activos seleccionados a src/assets/.
 - Estilos solo con Tailwind y shadcn. global.css contiene imports y tokens.
 - Usar Section.astro y Container.astro para todas las secciones de página.
 - Una responsabilidad visual por componente; respetar los controles en scripts/.

@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import poster from '@/assets/manuel-antonio-video.jpg';
+import HeroVideo from './HeroVideo.astro';
+import Container from '@/components/layout/Container.astro';
+import HeroActions from './HeroActions';
+import HeroEyebrow from './HeroEyebrow.astro';
+import HeroTrust from './HeroTrust.astro';
+import { home, type Locale } from '@/config/home';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = home[locale];
+---
+<section id="inicio" aria-labelledby="hero-title" class="relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-primary text-primary-foreground lg:min-h-[calc(100svh-6rem)]">
+  <Image src={poster} alt="" widths={[640, 1280, 1920]} sizes="100vw" width={1920} height={1080} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 size-full object-cover" />
+  <HeroVideo />
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-linear-to-b from-foreground/50 via-foreground/50 to-primary/85"></div>
+  <Container class="relative py-16 text-center md:py-20">
+    <HeroEyebrow />
+    <h1 id="hero-title" class="mx-auto mt-4 max-w-6xl text-balance font-heading text-4xl leading-tight tracking-tight md:text-5xl lg:text-6xl">
+      <span class="block font-normal">{copy.title}</span>
+      <span class="mt-2 block font-semibold">{copy.place}</span>
+    </h1>
+    <p class="mx-auto mt-7 max-w-3xl text-pretty text-lg leading-relaxed text-primary-foreground/95 md:mt-8">{copy.description}</p>
+    <div class="mt-8 md:mt-10"><HeroActions locale={locale} client:load /></div>
+    <HeroTrust locale={locale} />
+  </Container>
+</section>

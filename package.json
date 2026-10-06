@@ -20,7 +20,8 @@
     "check:staged": "npm run lint && npm run check:ui",
     "check:fast": "npm run check:staged && npm run typecheck",
     "check:full": "npm run check:fast && npm run build",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",
@@ -29,6 +30,7 @@
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource-variable/sora": "^5.3.0",
     "@fontsource/dm-serif-display": "^5.3.0",
+    "@tabler/icons-react": "^3.49.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.5",
     "class-variance-authority": "^0.7.1",
@@ -46,6 +48,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "lefthook": "^2.1.17",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.147.0"
   }
 }

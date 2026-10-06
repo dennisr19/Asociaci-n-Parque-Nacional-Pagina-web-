@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: "Sora Variable", sans-serif;
+  --font-heading: "Manrope Variable", sans-serif;
   --font-sora: "Sora Variable", sans-serif;
   --font-manrope: "Manrope Variable", sans-serif;
   --font-editorial: "DM Serif Display", serif;
@@ -50,13 +50,13 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: #fbfcf7;
+  --foreground: #17372e;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #175437;
+  --primary: #214f3b;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);

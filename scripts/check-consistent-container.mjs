@@ -73,6 +73,17 @@ function checkFile(path) {
   if (content.includes("checks: allow-container")) return;
   if (!SECTION_TAG_RE.test(content)) return;
 
+  // Shared Container owns the section width; heading measures are not containers.
+  if (/<Container[\s>]/.test(content)) {
+    const shared = readFileSync(join(ROOT, SRC_DIR, "components/layout/Container.astro"), "utf8");
+    const token = shared.match(MAX_W_RE)?.[0];
+    if (!token || token !== "max-w-7xl") {
+      throw new Error("Container.astro must use the approved max-w-7xl width.");
+    }
+    found.push({ file: rel, line: 1, token });
+    return;
+  }
+
   CLASS_ATTR_RE.lastIndex = 0;
   for (const match of content.matchAll(CLASS_ATTR_RE)) {
     const classValue = match[1];
