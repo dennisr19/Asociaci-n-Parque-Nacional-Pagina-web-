@@ -7,8 +7,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { home, type Locale } from "@/config/home";
+import { homePath, type TourId, tourPath } from "@/config/tours";
 
-export default function LanguageMenu({ locale }: { locale: Locale }) {
+export default function LanguageMenu({ locale, tourId }: { locale: Locale; tourId?: TourId }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -22,8 +23,8 @@ export default function LanguageMenu({ locale }: { locale: Locale }) {
       <DropdownMenuContent align="end" className="w-40 p-2">
         {(
           [
-            { id: "es", label: "Español", href: "/" },
-            { id: "en", label: "English", href: "/en/" },
+            { id: "es", label: "Español" },
+            { id: "en", label: "English" },
           ] as const
         ).map((language) => (
           <DropdownMenuItem
@@ -31,7 +32,7 @@ export default function LanguageMenu({ locale }: { locale: Locale }) {
             className="min-h-11"
             render={
               <a
-                href={language.href}
+                href={tourId ? tourPath(language.id, tourId) : homePath(language.id)}
                 hrefLang={language.id}
                 lang={language.id}
                 aria-current={locale === language.id ? "page" : undefined}

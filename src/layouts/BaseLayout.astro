@@ -9,8 +9,9 @@ interface Props {
   locale?: Locale;
   title?: string;
   description?: string;
+  alternates?: Record<Locale, string>;
 }
-const { title = site.name, description = site.description, locale = "es" } = Astro.props;
+const { title = site.name, description = site.description, locale = "es", alternates = { es: "/", en: "/en/" } } = Astro.props;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -19,9 +20,9 @@ const { title = site.name, description = site.description, locale = "es" } = Ast
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    <link rel="alternate" hreflang="es" href="/" />
-    <link rel="alternate" hreflang="en" href="/en/" />
-    <link rel="alternate" hreflang="x-default" href="/" />
+    <link rel="alternate" hreflang="es" href={alternates.es} />
+    <link rel="alternate" hreflang="en" href={alternates.en} />
+    <link rel="alternate" hreflang="x-default" href={alternates.es} />
     <title>{title}</title>
   </head>
   <body class="min-h-svh bg-background font-sans text-base text-foreground antialiased">

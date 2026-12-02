@@ -1,0 +1,24 @@
+---
+import type { Locale } from '@/config/home';
+import { tourDetails } from '@/config/tour-details';
+import { tours, type Tour } from '@/config/tours';
+import TourIncludes from './TourIncludes.astro';
+
+interface Props { locale: Locale; tour: Tour }
+const { locale, tour } = Astro.props;
+const detail = tourDetails[locale][tour.id];
+const labels = locale === 'es'
+  ? ['El recorrido', 'Antes de ir']
+  : ['The experience', 'Before you go'];
+---
+<div class="mt-5 space-y-6 border-t border-border pt-5 text-base leading-relaxed text-muted-foreground">
+  <div>
+    <h3 class="mb-2 font-semibold text-foreground">{labels[0]}</h3>
+    <p>{detail.experience}</p>
+  </div>
+  <TourIncludes label={tours[locale].includesLabel} items={tour.includes} note={tour.note} />
+  <div>
+    <h3 class="mb-2 font-semibold text-foreground">{labels[1]}</h3>
+    <p>{detail.preparation}</p>
+  </div>
+</div>

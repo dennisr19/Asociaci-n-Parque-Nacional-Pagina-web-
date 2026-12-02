@@ -8,9 +8,9 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = tours[locale];
 ---
-<Section id="tours" labelledBy="tours-title" spacing="lead" tone="white">
+<Section id="tours" labelledBy="tours-title" tone="tinted">
   <SectionHeading id="tours-title" eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
-  <div slot="bleed">
+  <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
     {copy.items.map((_, index) => <TourCard locale={locale} index={index} />)}
   </div>
 </Section>

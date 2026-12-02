@@ -1,17 +1,22 @@
 ---
-import { Badge } from '@/components/ui/badge';
+import { IconAward, IconCompass, IconFlag, IconHeartHandshake, IconLeaf, IconMountain, IconShieldCheck, IconSparkles, IconUsersGroup, IconWind } from '@tabler/icons-react';
 import { about } from '@/config/about';
 import type { Locale } from '@/config/home';
-import AboutRow from './AboutRow.astro';
 interface Props { locale: Locale }
 const copy = about[Astro.props.locale];
+const icons = [IconShieldCheck, IconCompass, IconMountain, IconHeartHandshake, IconAward, IconFlag, IconSparkles, IconWind, IconLeaf, IconUsersGroup];
 ---
-<dl class="border-t border-border pt-10">
-  <AboutRow label={copy.valuesLabel}>
-    <ul class="flex flex-wrap gap-2.5">
-      {copy.values.map((value) => (
-        <li><Badge variant="outline" className="h-auto border-primary/25 px-4 py-2 text-sm text-foreground">{value}</Badge></li>
-      ))}
-    </ul>
-  </AboutRow>
-</dl>
+<div class="border-t border-foreground/15 pt-6 sm:pt-8">
+  <h3 class="font-heading text-xl font-semibold tracking-tight text-foreground">{copy.valuesLabel}</h3>
+  <ul class="mt-4 grid grid-cols-2 gap-x-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-6">
+    {copy.values.map((value, index) => {
+      const Icon = icons[index];
+      return (
+        <li class="flex min-w-0 items-center gap-2.5 border-b border-foreground/10 py-3 text-foreground">
+          <Icon className="size-4 shrink-0 opacity-70" stroke={1.5} aria-hidden="true" />
+          <span class="min-w-0 text-sm font-medium wrap-anywhere">{value}</span>
+        </li>
+      );
+    })}
+  </ul>
+</div>

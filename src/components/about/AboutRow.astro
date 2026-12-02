@@ -1,8 +1,13 @@
 ---
-interface Props { label: string }
-const { label } = Astro.props;
+interface Props { label: string; framed?: boolean }
+const { label, framed = false } = Astro.props;
 ---
-<div class="grid gap-3 py-7 first:pt-0 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8">
-  <dt class="font-heading text-sm font-semibold tracking-wide text-primary uppercase">{label}</dt>
-  <dd class="text-base leading-relaxed text-muted-foreground"><slot /></dd>
+<div class:list={[
+  'grid gap-2',
+  framed
+    ? 'content-start rounded-xl border border-primary-foreground/25 bg-primary-foreground/5 p-4'
+    : 'py-7 first:pt-0 last:pb-0 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-8',
+]}>
+  <dt class:list={['font-heading text-sm font-semibold tracking-wide uppercase', framed ? 'text-sun' : 'text-primary']}>{label}</dt>
+  <dd class:list={['leading-relaxed', framed ? 'text-sm text-primary-foreground' : 'text-base text-muted-foreground']}><slot /></dd>
 </div>

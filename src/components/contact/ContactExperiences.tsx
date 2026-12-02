@@ -11,8 +11,10 @@ interface Props {
 export default function ContactExperiences({ label, options, selected, error, onToggle }: Props) {
   return (
     <fieldset aria-describedby={error ? "contact-experiences-error" : undefined}>
-      <legend className="text-sm font-medium text-foreground">{label}</legend>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <legend className="font-heading text-lg font-bold tracking-tight text-foreground">
+        {label}
+      </legend>
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
         {options.map((option, index) => (
           <label
             key={option}

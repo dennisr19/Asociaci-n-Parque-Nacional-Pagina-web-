@@ -1,7 +1,15 @@
 import type { Locale } from "@/config/home";
 
-type Tour = {
-  id: string;
+export type TourId =
+  | "tour-basico"
+  | "tour-regular"
+  | "tour-deluxe"
+  | "tour-atardeceres"
+  | "tour-nocturno"
+  | "tour-privado";
+
+export type Tour = {
+  id: TourId;
   name: string;
   summary: string;
   facts: readonly string[];
@@ -15,6 +23,7 @@ type ToursCopy = {
   title: string;
   description: string;
   includesLabel: string;
+  details: string;
   book: string;
   message: string;
   items: readonly Tour[];
@@ -23,10 +32,11 @@ type ToursCopy = {
 export const tours: Record<Locale, ToursCopy> = {
   es: {
     eyebrow: "Tours",
-    title: "Explore nuestras experiencias personalizadas",
+    title: "Elige cómo explorar Manuel Antonio",
     description:
       "Recorridos guiados por el Parque Nacional Manuel Antonio con guías certificados por el I.C.T., para grupos o de forma privada.",
     includesLabel: "Incluye",
+    details: "Ver detalles",
     book: "Reservar este tour",
     message: "Hola, me gustaría información sobre el",
     items: [
@@ -80,7 +90,7 @@ export const tours: Record<Locale, ToursCopy> = {
         name: "Tour Exclusivo de Atardeceres",
         summary:
           "Un recorrido exclusivo para disfrutar de un hermoso atardecer y observar la biodiversidad del parque en uno de los momentos más especiales del día.",
-        facts: ["Del 1 de noviembre al 30 de abril"],
+        facts: ["Duración por confirmar", "Del 1 de noviembre al 30 de abril"],
         includes: [
           "Entrada al Parque Nacional",
           "Guía bilingüe",
@@ -122,10 +132,11 @@ export const tours: Record<Locale, ToursCopy> = {
   },
   en: {
     eyebrow: "Tours",
-    title: "Explore our personalized experiences",
+    title: "Choose how to explore Manuel Antonio",
     description:
       "Guided tours of Manuel Antonio National Park with I.C.T. certified guides, for groups or private parties.",
     includesLabel: "Includes",
+    details: "View details",
     book: "Book this tour",
     message: "Hello, I would like information about the",
     items: [
@@ -179,7 +190,7 @@ export const tours: Record<Locale, ToursCopy> = {
         name: "Exclusive Sunset Tour",
         summary:
           "An exclusive tour to enjoy a beautiful sunset and observe the park's biodiversity at one of the most special moments of the day.",
-        facts: ["November 1 to April 30"],
+        facts: ["Confirm duration", "November 1 to April 30"],
         includes: [
           "National Park entrance",
           "Bilingual guide",
@@ -216,5 +227,9 @@ export const tours: Record<Locale, ToursCopy> = {
   },
 };
 
+export const homePath = (locale: Locale) => (locale === "es" ? "/" : "/en/");
+
+export const tourPath = (locale: Locale, id: TourId) => `${homePath(locale)}tours/${id}/`;
+
 export const tourLinks = (locale: Locale) =>
-  tours[locale].items.map((tour) => ({ label: tour.name, href: `#${tour.id}` }));
+  tours[locale].items.map((tour) => ({ label: tour.name, href: tourPath(locale, tour.id) }));

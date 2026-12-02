@@ -1,9 +1,48 @@
 ---
 import { getImage } from 'astro:assets';
-import poster from '@/assets/manuel-antonio-video.jpg';
+import type { ImageMetadata } from 'astro';
+import defaultPoster from '@/assets/manuel-antonio-video.jpg';
+import type { Locale } from '@/config/home';
+interface Props { locale: Locale; poster?: ImageMetadata; src?: string }
+const { locale, poster = defaultPoster, src } = Astro.props;
 const posterImage = await getImage({ src: poster, width: 1280, format: 'webp' });
+const playLabel = locale === 'es' ? 'Reproducir video' : 'Play video';
+const pauseLabel = locale === 'es' ? 'Pausar video' : 'Pause video';
 ---
-<video autoplay muted loop playsinline preload="auto" poster={posterImage.src} aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full object-cover motion-reduce:hidden">
-  <source src="/videos/manuel-antonio-720.mp4" type="video/mp4" media="(max-width: 1023px)" />
-  <source src="/videos/manuel-antonio-1080.mp4" type="video/mp4" />
-</video>
+<div data-hero-video class="group/video" data-playing="false">
+  <video autoplay muted loop playsinline preload="auto" poster={posterImage.src} aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full object-contain">
+    {src ? <source src={src} type="video/mp4" /> : <>
+      <source src="/videos/manuel-antonio-720.mp4" type="video/mp4" media="(max-width: 1023px)" />
+      <source src="/videos/manuel-antonio-1080.mp4" type="video/mp4" />
+    </>}
+  </video>
+  <button type="button" data-play-label={playLabel} data-pause-label={pauseLabel} class="absolute top-3 right-3 z-10 min-h-10 rounded-full bg-black/70 px-3 text-xs font-semibold text-white hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-white group-data-[playing=true]/video:pointer-events-none group-data-[playing=true]/video:opacity-0 focus-visible:opacity-100 sm:top-5 sm:right-5">
+    {playLabel}
+  </button>
+</div>
+
+<script>
+  for (const hero of document.querySelectorAll('[data-hero-video]')) {
+    const video = hero.querySelector('video');
+    const button = hero.querySelector('button');
+    if (!video || !button) continue;
+
+    const updateLabel = () => {
+      hero.setAttribute('data-playing', String(!video.paused));
+      button.textContent = (video.paused ? button.dataset.playLabel : button.dataset.pauseLabel) ?? '';
+    };
+
+    video.muted = true;
+    video.addEventListener('playing', updateLabel);
+    video.addEventListener('pause', updateLabel);
+    button.addEventListener('click', () => {
+      if (video.paused) {
+        void video.play().catch(updateLabel);
+      } else {
+        video.pause();
+      }
+    });
+
+    updateLabel();
+  }
+</script>

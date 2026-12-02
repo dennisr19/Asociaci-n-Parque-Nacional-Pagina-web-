@@ -1,0 +1,46 @@
+---
+import { IconArrowLeft, IconBrandWhatsapp } from '@tabler/icons-react';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SiteHeader from '@/components/navigation/SiteHeader.astro';
+import Section from '@/components/layout/Section.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { type Locale, whatsapp } from '@/config/home';
+import { homePath, tourPath, tours, type Tour } from '@/config/tours';
+import { tourSchedule } from '@/config/tour-schedule';
+import TourDetails from './TourDetails.astro';
+import TourHero from './TourHero.astro';
+
+interface Props { locale: Locale; tour: Tour }
+const { locale, tour } = Astro.props;
+const copy = tours[locale];
+const schedule = tourSchedule(locale, tour.id);
+const es = locale === 'es';
+const book = `${whatsapp}?text=${encodeURIComponent(`${copy.message} ${tour.name}.`)}`;
+const alternates = { es: tourPath('es', tour.id), en: tourPath('en', tour.id) };
+---
+<BaseLayout locale={locale} title={`${tour.name} | Manuel Antonio Official Tour Guides`} description={tour.summary} alternates={alternates}>
+  <SiteHeader locale={locale} tourId={tour.id} />
+  <main id="contenido">
+    <TourHero locale={locale} tour={tour} />
+    <Section labelledBy="tour-experience" spacing="compact">
+      <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div class="rounded-2xl border border-border bg-card p-5 sm:p-8">
+          <h2 id="tour-experience" class="font-heading text-2xl font-bold sm:text-3xl">{es ? 'Detalles del tour' : 'Tour details'}</h2>
+          <TourDetails locale={locale} tour={tour} />
+        </div>
+        <aside class="rounded-2xl border border-primary/15 bg-primary/6 p-5 sm:p-7">
+          <h2 class="font-heading text-xl font-bold">{es ? 'Horario y reserva' : 'Schedule and booking'}</h2>
+          <p class="mt-3 font-medium">{schedule}</p>
+          <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{es ? 'Confirma disponibilidad, hora exacta y punto de encuentro al reservar.' : 'Confirm availability, the exact time and the meeting point when booking.'}</p>
+          <a href={book} target="_blank" rel="noopener noreferrer" class={buttonVariants({ className: 'mt-5 h-12 w-full justify-center gap-2 bg-sun font-semibold text-foreground hover:bg-sun/75' })}>
+            <IconBrandWhatsapp className="size-5" aria-hidden="true" />
+            {copy.book}
+          </a>
+        </aside>
+      </div>
+      <a href={`${homePath(locale)}#tours`} class={buttonVariants({ variant: 'outline', className: 'mt-8 h-11 gap-2' })}>
+        <IconArrowLeft className="size-4" aria-hidden="true" />{es ? 'Volver a todos los tours' : 'Back to all tours'}
+      </a>
+    </Section>
+  </main>
+</BaseLayout>

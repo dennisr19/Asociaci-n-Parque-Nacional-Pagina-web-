@@ -1,6 +1,5 @@
 ---
 import Section from '@/components/layout/Section.astro';
-import SectionHeading from '@/components/layout/SectionHeading.astro';
 import type { Locale } from '@/config/home';
 import { projects } from '@/config/projects';
 import ProjectCard from './ProjectCard.astro';
@@ -9,8 +8,14 @@ const { locale } = Astro.props;
 const copy = projects[locale];
 ---
 <Section id="proyectos" labelledBy="projects-title">
-  <SectionHeading id="projects-title" eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
-  <div class="mt-12 grid gap-6 sm:grid-cols-2 md:mt-16 lg:grid-cols-3">
+  <header class="grid gap-4 border-l-4 border-sun pl-5 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-end md:gap-10 md:pl-7">
+    <div>
+      <p class="text-xs font-bold tracking-widest text-primary uppercase">{copy.eyebrow}</p>
+      <h2 id="projects-title" class="mt-3 text-balance font-heading text-3xl leading-tight font-bold tracking-tight md:text-4xl">{copy.title}</h2>
+    </div>
+    <p class="max-w-lg text-pretty leading-relaxed text-muted-foreground md:text-lg">{copy.description}</p>
+  </header>
+  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
     {copy.items.map((_, index) => <ProjectCard locale={locale} index={index} />)}
   </div>
 </Section>

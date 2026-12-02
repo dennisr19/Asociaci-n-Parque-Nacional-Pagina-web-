@@ -10,7 +10,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = footer[locale];
 ---
-<footer class="bg-primary text-primary-foreground">
+<footer class="border-t-4 border-sun bg-foreground text-primary-foreground">
   <Container class="grid gap-12 py-16 md:py-20 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,3fr)]">
     <FooterBrand locale={locale} />
     <div class="grid grid-cols-2 gap-10 md:grid-cols-4">

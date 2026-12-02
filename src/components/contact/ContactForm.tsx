@@ -11,6 +11,7 @@ import FormField from "./FormField";
 
 export default function ContactForm({ locale }: { locale: Locale }) {
   const copy = contact[locale];
+  const es = locale === "es";
   const [selected, setSelected] = useState<string[]>([]);
   const [showError, setShowError] = useState(false);
 
@@ -33,22 +34,31 @@ export default function ContactForm({ locale }: { locale: Locale }) {
   }
 
   return (
-    <form method="post" onSubmit={submit} className="grid gap-8 rounded-2xl bg-card p-6 md:p-10">
-      <div className="grid gap-5 sm:grid-cols-2">
-        {copy.contactFields.map((field) => (
-          <FormField key={field.name} field={field} />
-        ))}
-      </div>
-      <div className="grid gap-5 sm:grid-cols-3">
-        {copy.partyFields.map((field) => (
-          <FormField key={field.name} field={field} />
-        ))}
-      </div>
-      <div className="grid gap-5 sm:grid-cols-3">
-        {copy.visitFields.map((field) => (
-          <FormField key={field.name} field={field} />
-        ))}
-      </div>
+    <form
+      method="post"
+      onSubmit={submit}
+      className="grid min-w-0 gap-7 rounded-3xl border border-primary/15 bg-card p-5 shadow-sm sm:p-8"
+    >
+      <fieldset className="min-w-0">
+        <legend className="font-heading text-xl font-bold tracking-tight">
+          {es ? "Tus datos de contacto" : "Your contact details"}
+        </legend>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          {copy.contactFields.map((field) => (
+            <FormField key={field.name} field={field} />
+          ))}
+        </div>
+      </fieldset>
+      <fieldset className="min-w-0 rounded-2xl bg-muted p-4 sm:p-5">
+        <legend className="rounded-full bg-secondary px-3 py-1 text-sm font-bold text-primary">
+          {es ? "Tu visita al parque" : "Your park visit"}
+        </legend>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[...copy.partyFields, ...copy.visitFields].map((field) => (
+            <FormField key={field.name} field={field} />
+          ))}
+        </div>
+      </fieldset>
       <ContactExperiences
         label={copy.experiencesLabel}
         options={copy.experiences}
@@ -67,12 +77,12 @@ export default function ContactForm({ locale }: { locale: Locale }) {
           className="min-h-32 rounded-lg bg-card px-4 py-3 text-base md:text-base"
         />
       </div>
-      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
         <p className="text-sm text-muted-foreground">{copy.privacy}</p>
         <button
           type="submit"
           className={buttonVariants({
-            className: "h-14 shrink-0 gap-6 rounded-lg py-2.5 pr-2.5 pl-6 text-sm",
+            className: "min-h-12 max-w-full gap-3 rounded-full px-4 text-sm whitespace-normal",
           })}
         >
           {copy.submit}

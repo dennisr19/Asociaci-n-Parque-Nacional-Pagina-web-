@@ -7,14 +7,14 @@ import { tourLinks } from "@/config/tours";
 export default function HeroActions({ locale }: { locale: Locale }) {
   const copy = home[locale];
   return (
-    <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
+    <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
       <a
         href={whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         className={buttonVariants({
           className:
-            "h-14 gap-6 rounded-lg bg-background py-2.5 pr-2.5 pl-6 text-sm text-foreground hover:bg-background/90",
+            "h-14 gap-6 rounded-lg bg-sun py-2.5 pr-2.5 pl-6 text-sm text-foreground hover:bg-sun/90",
         })}
       >
         {copy.reserve}

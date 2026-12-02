@@ -14,7 +14,7 @@ export const home = {
   es: {
     home: "Inicio",
     tours: "Tours",
-    reviews: "Reviews",
+    reviews: "Reseñas",
     projects: "Proyectos",
     contact: "Contacto",
     menu: "Abrir menú",

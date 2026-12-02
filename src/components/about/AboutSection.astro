@@ -1,17 +1,13 @@
 ---
 import Section from '@/components/layout/Section.astro';
-import SectionHeading from '@/components/layout/SectionHeading.astro';
-import { about } from '@/config/about';
 import type { Locale } from '@/config/home';
 import AboutIdentity from './AboutIdentity.astro';
 import AboutPrinciples from './AboutPrinciples.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const copy = about[locale];
 ---
 <Section id="quienes-somos" labelledBy="about-title">
-  <SectionHeading id="about-title" eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
-  <div class="mt-12 space-y-12 md:mt-16 md:space-y-16">
+  <div class="space-y-10 md:space-y-12">
     <AboutIdentity locale={locale} />
     <AboutPrinciples locale={locale} />
   </div>
